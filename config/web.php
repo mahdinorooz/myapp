@@ -25,6 +25,10 @@ $config = [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'EpHeIsAQqg4c-S86c2NroTssqSA4MDEZ',
+            'cookieValidationKey' => 'your-key',
+            'parsers' => [
+                'application/json' => 'yii\web\JsonParser',
+            ],
         ],
         'cache' => [
             'class' => \yii\caching\FileCache::class,
@@ -36,7 +40,13 @@ $config = [
         'errorHandler' => [
             'errorAction' => 'site/error',
         ],
-        'mailer' => \yii\mail\MailerInterface::class,
+        'mailer' => [
+            'class' => \yii\symfonymailer\Mailer::class,
+            'useFileTransport' => false,
+            'transport' => [
+                'dsn' => 'smtp://mnnoroozmahani:asdwsmoptjvbtkdy@smtp.mail.yahoo.com:587',
+            ],
+        ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets' => [
@@ -55,6 +65,17 @@ $config = [
             ],
         ],
         */
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'rules' => [
+                'GET posts' => 'post/index',
+                'GET posts/<id:\d+>' => 'post/view',
+                'POST posts' => 'post/create',
+                'PUT posts/<id:\d+>' => 'post/update',
+                'DELETE posts/<id:\d+>' => 'post/delete',
+            ],
+        ],
     ],
     'params' => $params,
 ];
